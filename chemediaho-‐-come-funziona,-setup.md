@@ -8,7 +8,7 @@ app web per consultare i voti dal registro ClasseViva (Spaggiari) con un'interfa
  
 Vanilla JS + CSS custom properties. Funziona come sito statico.
  
-Il backend è un Cloudflare Worker separato (`WORKER_BASE`) che fa da proxy CORS verso le API ClasseViva, gestisce il login e i cookie di sessione.
+Il backend è un [Cloudflare Worker](https://github.com/open-viva/endpoints/blob/main/worker/worker.js) separato (`WORKER_BASE`) che fa da proxy CORS verso le API ClasseViva, gestisce il login e i cookie di sessione.
  
 ---
  
@@ -156,5 +156,5 @@ Il Worker espone:
 | `/login` | POST | `uid` + `pwd` in form-urlencoded → `{ cookies, studentId }` |
 | `/proxy?path=<encoded>` | GET | Proxy verso ClasseViva, inietta `X-CV-Cookie` dall'header |
  
-Il Worker gestisce internamente il cookie forwarding — il client non parla mai direttamente con i server Spaggiari.
+Il Worker gestisce internamente il cookie forwarding - il client non parla mai direttamente con i server Spaggiari.
  
